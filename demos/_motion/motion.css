@@ -1,0 +1,48 @@
+/* えらんで モーション層 v1 — transform / opacity のみ。reduced-motion では全停止 */
+:root{--ease-out:cubic-bezier(.16,1,.3,1);--ease-io:cubic-bezier(.65,0,.35,1)}
+.mo-bar{position:fixed;inset:0 0 auto;height:3px;z-index:60;background:var(--accent);transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
+.mo .hd{position:fixed;transition:transform .5s var(--ease-out),background-color .4s ease-out}
+.mo .hd::before{content:"";position:absolute;inset:0;background:var(--bg);opacity:0;transition:opacity .4s ease-out;z-index:-1;box-shadow:0 1px 0 var(--line)}
+.mo .hd.mo-solid{color:var(--text)}
+.mo .hd.mo-solid::before{opacity:.96}
+.mo .hd.mo-hide{transform:translateY(-100%)}
+.mo .hd.solid+main{padding-top:80px}
+/* hero */
+.mo .hero .ph{overflow:hidden}
+.mo .hero .ph img{transform:scale(1.14);transition:transform 2.6s var(--ease-out);will-change:transform}
+.mo.mo-in .hero .ph img{transform:scale(1)}
+.mo .hero .ph .mo-px{height:100%;will-change:transform}
+.mo .ln{display:block;overflow:hidden;padding-bottom:.08em}
+.mo .ln>span{display:block;transform:translateY(105%);transition:transform 1.1s var(--ease-out)}
+.mo.mo-in .ln>span{transform:none}
+.mo .ln:nth-child(2)>span{transition-delay:.14s}
+.mo .ln:nth-child(3)>span{transition-delay:.28s}
+.mo .hero .rise{animation:none}
+.mo .hero p,.mo .hero .btn{opacity:0;transform:translateY(16px);transition:opacity .9s ease-out .55s,transform .9s var(--ease-out) .55s}
+.mo .hero .btn{transition-delay:.7s}
+.mo.mo-in .hero p,.mo.mo-in .hero .btn{opacity:1;transform:none}
+/* scroll reveal: 見出しと写真だけ */
+.mo [data-rv]{opacity:0;transform:translateY(32px);transition:opacity .9s ease-out,transform 1.1s var(--ease-out)}
+.mo [data-rv].on{opacity:1;transform:none}
+.mo .ph[data-rv]{transform:none;opacity:1}
+.mo .ph[data-rv] img{transform:scale(1.18);opacity:0;transition:transform 1.6s var(--ease-out),opacity 1s ease-out}
+.mo .ph[data-rv].on img{transform:scale(1);opacity:1}
+.mo .mrow[data-rv]{transform:translateX(-24px)}
+.mo .mrow[data-rv].on{transform:none}
+/* 写真のゆるい視差 */
+.mo .mo-drift{will-change:transform}
+/* ホバー */
+.mo .ph{overflow:hidden}
+.mo .feat .big:hover .ph img,.mo .st:hover .ph img{transform:scale(1.04);transition:transform 1.2s var(--ease-out)}
+.mo .btn::after{content:"→";display:inline-block;transition:transform .35s var(--ease-out)}
+.mo .btn:hover::after{transform:translateX(4px)}
+.mo .tl{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;border-bottom-color:transparent;transition:background-size .5s var(--ease-out)}
+.mo .tl:hover{background-size:100% 1px;opacity:1}
+/* ページ切り替え */
+.mo main{animation:mo-page .6s ease-out both}
+@keyframes mo-page{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){
+ .mo *,.mo *::before,.mo *::after{transition:none!important;animation:none!important}
+ .mo [data-rv],.mo .ph[data-rv] img,.mo .hero p,.mo .hero .btn,.mo .ln>span,.mo .hero .ph img{opacity:1!important;transform:none!important}
+ .mo-bar{display:none}
+}
