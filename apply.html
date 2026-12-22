@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>お申し込み｜えらんで</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@700;900&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/page.css">
+</head>
+<body>
+<header><a class="logo" href="/">えらんで<b>.</b></a><a class="back" href="/">トップへ戻る</a></header>
+<main>
+<h1>お申し込み</h1>
+<p class="lead">ご覧いただいたデザインの中から気に入ったものを選んで、お申し込みください。内容を確認のうえ、担当の太田からメールでご連絡します。お申し込みのあとでも、公開前であれば無料でキャンセルできます。</p>
+<div class="chips"><span class="chip">初期 <b>4,980円</b></span><span class="chip">月額 <b>990円</b></span><span class="chip">修正は無制限</span></div>
+<p class="note">価格は税込です。最低利用期間はありません。</p>
+<div class="steps">
+<div><b>1</b>このページから申し込む</div>
+<div><b>2</b>確認メールと振込先のご案内</div>
+<div><b>3</b>お店の写真を送る</div>
+<div><b>4</b>初期費用のお振込みで公開</div>
+</div>
+<form id="f" novalidate>
+<label for="shop">お店の名前<span class="req">必須</span></label><input id="shop" required>
+<label for="name">ご担当者のお名前<span class="req">必須</span></label><input id="name" required autocomplete="name">
+<label for="email">メールアドレス<span class="req">必須</span></label><input id="email" type="email" required autocomplete="email">
+<p class="note">ご連絡はこのアドレスにお送りします。</p>
+<label for="tel">電話番号</label><input id="tel" type="tel" autocomplete="tel">
+<label for="pattern">選んだデザイン<span class="req">必須</span></label>
+<select id="pattern" required><option value="">選んでください</option><option>パターン1</option><option>パターン2</option><option>パターン3</option><option>パターン4</option><option>パターン5</option><option>まだ決めていない（相談したい）</option></select>
+<p class="note" id="demoNote" hidden>見本：<a id="demoLink" target="_blank"></a></p>
+<label for="photo">お店の写真</label>
+<select id="photo"><option>メールやLINEで送れる</option><option>写真がないので相談したい</option><option>今のサンプル写真のままでよい</option></select>
+<label for="msg">直したいところ・ご要望</label><textarea id="msg" placeholder="例：営業時間を変えたい、メニューの価格を入れたい、色を少し明るくしたい"></textarea>
+<label class="agree"><input type="checkbox" id="ok"><span><a href="/terms.html" target="_blank">利用規約</a>と<a href="/privacy.html" target="_blank">プライバシーポリシー</a>に同意します</span></label>
+<p class="err" id="err">必須の項目を入れて、利用規約への同意にチェックしてください。</p>
+<button type="submit">メールで申し込む</button>
+<p class="note" style="text-align:center;margin-top:.8rem;">ボタンを押すと、入力内容が入ったメールが開きます。そのまま送信してください。</p>
+<p class="note" style="text-align:center;margin-top:.4rem;">メールが開かないときは、<a href="#" id="copy">入力内容をコピー</a>して info@erande.net へ送ってください。</p>
+</form>
+<script>
+(function(){
+  var q=new URLSearchParams(location.search), $=function(i){return document.getElementById(i)};
+  if(q.get('shop')) $('shop').value=q.get('shop');
+  var p=q.get('p'); if(p && /^[1-5]$/.test(p)) $('pattern').value='パターン'+p;
+  var demo=q.get('demo');
+  if(demo && /^[a-z0-9-]+$/.test(demo)){var u='https://erande.net/demos/'+demo+'/';$('demoLink').href=u;$('demoLink').textContent=u.replace('https://','');$('demoNote').hidden=false;}
+  function body(){
+    return ['えらんで お申し込み','',
+      'お店の名前：'+$('shop').value,'ご担当者：'+$('name').value,'メール：'+$('email').value,'電話：'+($('tel').value||'なし'),
+      '選んだデザイン：'+$('pattern').value+(demo?'（'+demo+'）':''),'お店の写真：'+$('photo').value,'',
+      'ご要望：',$('msg').value||'なし','','利用規約とプライバシーポリシーに同意します。'].join('\n');
+  }
+  function valid(){
+    var ok=$('shop').value.trim()&&$('name').value.trim()&&/.+@.+\..+/.test($('email').value)&&$('pattern').value&&$('ok').checked;
+    $('err').style.display=ok?'none':'block'; return ok;
+  }
+  $('f').addEventListener('submit',function(e){
+    e.preventDefault(); if(!valid()) return;
+    location.href='mailto:info@erande.net?subject='+encodeURIComponent('【お申し込み】'+$('shop').value)+'&body='+encodeURIComponent(body());
+  });
+  $('copy').addEventListener('click',function(e){
+    e.preventDefault(); if(!valid()) return;
+    navigator.clipboard.writeText(body()).then(function(){$('copy').textContent='コピーしました';});
+  });
+})();
+</script>
+</main>
+<footer>
+<p><a href="/">トップ</a><a href="/apply.html">お申し込み</a><a href="/terms.html">利用規約</a><a href="/privacy.html">プライバシーポリシー</a><a href="/tokushoho.html">特定商取引法に基づく表記</a></p>
+<p style="margin-top:.8rem;opacity:.7;">運営：えらんで（個人事業）／ 担当：太田 清人 ／ info@erande.net</p>
+</footer>
+</body>
+</html>
