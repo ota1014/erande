@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>【試作】手打ちうどん 樹の里｜伊豆高原・八幡野のうどん・定食・居酒屋</title>
+<meta name="description" content="伊豆高原の八幡野で、うどんと定食、夜は居酒屋。手作りのお弁当もあります。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2316130F'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='%23F3EEE4'%3E樹%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" onload="this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap"></noscript>
+<link rel="preload" as="image" href="/demos/_media/1610554675919-858d84c76d40-1920.webp" imagesrcset="/demos/_media/1610554675919-858d84c76d40-1280.webp 1280w, /demos/_media/1610554675919-858d84c76d40-1920.webp 1920w" imagesizes="100vw">
+<style>
+:root{--sumi:#16130F;--kinari:#F3EEE4;--ink:#1E1B17;--mori:#2F5A43;--mori-l:#8FC2A4;--muted:#5B554D;--line:#D8D1C4;--mincho:'Shippori Mincho B1',serif;--goth:'Zen Kaku Gothic New',sans-serif;--ease:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--kinari);color:var(--ink);font-family:var(--goth);font-size:16px;line-height:1.9;word-break:auto-phrase}
+a{color:inherit}
+img{max-width:100%;display:block}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;z-index:99;background:#fff;padding:8px 16px}
+/* 営業時間の帯 */
+.band{position:fixed;inset:0 0 auto 0;z-index:30;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px 24px;font-size:13px;color:var(--kinari);background:rgba(22,19,15,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.band b{font-weight:700;color:var(--mori-l)}
+.band nav{display:flex;gap:24px}
+.band nav a{text-decoration:none;opacity:.9}
+.band nav a:hover{opacity:1;text-decoration:underline}
+.band .tel{border:1px solid rgba(243,238,228,.5);padding:4px 14px;border-radius:999px;text-decoration:none;white-space:nowrap}
+@media (max-width:760px){.band nav{display:none}.band{font-size:12px;padding:8px 16px}}
+/* HERO */
+.hero{position:relative;height:100svh;min-height:640px;background:var(--sumi);color:var(--kinari);overflow:hidden}
+.hero picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%;filter:brightness(.5) contrast(1.08) saturate(.9);transform:scale(1.06);animation:heroIn 2.6s var(--ease) both}
+@keyframes heroIn{from{transform:scale(1.16)}to{transform:scale(1.06)}}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 58% 55%,transparent 30%,rgba(22,19,15,.75) 100%);pointer-events:none}
+#steam{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.hero-txt{position:absolute;z-index:3;top:112px;right:max(24px,6vw);display:flex;flex-direction:row-reverse;gap:clamp(12px,2vw,28px)}
+.col{writing-mode:vertical-rl;font-family:var(--mincho);font-weight:800;font-size:clamp(44px,6.4vw,96px);line-height:1;letter-spacing:.12em;margin:0;
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 300' preserveAspectRatio='none'%3E%3Cfilter id='f'%3E%3CfeTurbulence baseFrequency='.05 .02' numOctaves='3' seed='4'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='18'/%3E%3C/filter%3E%3Crect x='-10' y='-20' width='120' height='170' fill='%23fff' filter='url(%23f)'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 300' preserveAspectRatio='none'%3E%3Cfilter id='f'%3E%3CfeTurbulence baseFrequency='.05 .02' numOctaves='3' seed='4'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='18'/%3E%3C/filter%3E%3Crect x='-10' y='-20' width='120' height='170' fill='%23fff' filter='url(%23f)'/%3E%3C/svg%3E");
+  -webkit-mask-size:100% 200%;mask-size:100% 200%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:0 100%;mask-position:0 100%;
+  animation:brush 1.5s cubic-bezier(.55,.05,.35,1) both,bleed 1.8s ease-out both;text-shadow:0 0 1px rgba(243,238,228,.4)}
+.col:nth-child(2){animation-delay:1.25s,1.25s}
+.col.done{-webkit-mask-image:none;mask-image:none}
+@keyframes brush{from{-webkit-mask-position:0 100%;mask-position:0 100%}to{-webkit-mask-position:0 -40%;mask-position:0 -40%}}
+@keyframes bleed{from{filter:blur(2.5px)}to{filter:blur(0)}}
+.hero-lead{position:absolute;z-index:3;left:max(24px,6vw);bottom:clamp(40px,8vh,88px);max-width:420px}
+.hero-lead .place{font-size:13px;letter-spacing:.3em;color:var(--mori-l);margin:0 0 16px}
+.hero-lead p{margin:0 0 28px;font-size:15px}
+.btn{display:inline-flex;align-items:center;gap:14px;min-height:52px;padding:0 28px;background:var(--mori);color:#fff;text-decoration:none;font-weight:700;letter-spacing:.06em;border-radius:2px;transition:background .3s}
+.btn:hover{background:#244634}
+.btn i{font-style:normal;transition:transform .4s var(--ease)}.btn:hover i{transform:translateX(6px)}
+.hint{position:absolute;z-index:3;right:24px;bottom:24px;font-size:11px;letter-spacing:.3em;opacity:.7;writing-mode:vertical-rl}
+@media (max-width:760px){.hero-txt{top:72px;right:20px}.hero-lead{left:20px;right:20px;bottom:88px}.hero-lead .btn{display:none}.hint{display:none}}
+/* 昼→夜 スクロール場面 */
+.scene{position:relative;height:320vh}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;gap:clamp(24px,4vw,64px);padding:72px max(24px,6vw) 48px;background:#F3EEE4;color:#1E1B17}
+.stage .lbl{font-size:13px;letter-spacing:.3em;color:#2F5A43;margin:0 0 20px;font-weight:700}
+.stage h2{font-family:var(--mincho);font-weight:800;font-size:clamp(36px,5vw,72px);line-height:1.35;margin:0 0 24px}
+.stage::before{content:"";position:absolute;inset:0;background:#12161E;clip-path:circle(var(--r,0%) at 78% 36%);pointer-events:none}
+.stage>*{position:relative}
+.stage .t{position:relative;min-height:340px}
+.stage{transition:color .5s var(--ease)}.stage.is-night{color:#ECEAE4}.stage.is-night .lbl{color:#F0B060}
+.stage .t>div{position:absolute;inset:0;transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.stage .t .night{opacity:0;transform:translateY(24px)}
+.stage.is-night .t .day{opacity:0;transform:translateY(-24px)}
+.stage.is-night .t .night{opacity:1;transform:none}
+.stage .t p{margin:0;max-width:30em}
+.stage .t .hrs{margin-top:28px;font-family:var(--mincho);font-size:22px}
+.frame{position:relative;aspect-ratio:4/3;width:100%;overflow:hidden;border-radius:2px}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.frame .n{clip-path:circle(var(--r,0%) at 72% 28%)}
+.frame{z-index:1}
+.lamp{position:absolute;left:72%;top:28%;width:12px;height:12px;margin:-6px;border-radius:50%;background:#FFB45A;box-shadow:0 0 calc(var(--g,0)*60px) calc(var(--g,0)*24px) rgba(255,170,80,.55);opacity:var(--g,0)}
+.meter{position:absolute;left:max(24px,6vw);bottom:32px;right:max(24px,6vw);height:1px;background:color-mix(in srgb,currentColor 25%,transparent)}
+.meter span{display:block;height:100%;background:currentColor;transform-origin:left;transform:scaleX(var(--p,0))}
+.meter em{position:absolute;top:-24px;font-style:normal;font-size:12px;letter-spacing:.2em}.meter em:last-child{right:0}
+@media (max-width:760px){.stage{grid-template-columns:1fr;align-content:center;gap:20px;padding:64px 20px 64px}.stage .t{min-height:260px;order:2}.frame{order:1}}
+/* お品書き */
+.menu{max-width:1200px;margin:0 auto;padding:clamp(96px,14vw,176px) max(24px,5vw)}
+.menu-hd{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:48px;border-bottom:2px solid var(--ink);padding-bottom:24px}
+.menu-hd h2{font-family:var(--mincho);font-weight:800;font-size:clamp(32px,4vw,52px);margin:0;line-height:1.3}
+.menu-hd p{margin:0;color:var(--muted);font-size:14px}
+.mlist{list-style:none;margin:0;padding:0}
+.mlist li{border-bottom:1px solid var(--line)}
+.mlist a{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:24px;align-items:center;padding:28px 8px;text-decoration:none;transition:background .3s,padding .5s var(--ease)}
+.mlist a:hover,.mlist a:focus-visible{background:#EAE3D5;padding-left:20px}
+.mlist .no{font-family:var(--mincho);font-size:14px;color:var(--muted)}
+.mlist .nm{font-family:var(--mincho);font-weight:800;font-size:clamp(22px,2.6vw,32px);line-height:1.4;display:block}
+.mlist .ds{display:block;font-size:14px;color:var(--muted)}
+.mlist .pr{font-family:var(--mincho);font-size:20px;white-space:nowrap}
+.mlist .pr.q{font-size:13px;color:var(--muted);font-family:var(--goth)}
+.mlist .th{display:none}
+#peek{position:fixed;z-index:20;left:0;top:0;width:280px;aspect-ratio:4/5;pointer-events:none;overflow:hidden;border-radius:2px;opacity:0;transform:translate(-50%,-50%) scale(.6) rotate(-4deg);transition:opacity .35s var(--ease),transform .5s var(--ease)}
+#peek.on{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-2deg)}
+#peek img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s}
+#peek img.on{opacity:1}
+.note{margin-top:24px;font-size:13px;color:var(--muted)}
+@media (hover:none),(max-width:760px){#peek{display:none}.mlist a{grid-template-columns:88px minmax(0,1fr);gap:16px}.mlist .no{display:none}.mlist .th{display:block;width:88px;aspect-ratio:1;object-fit:cover;grid-row:span 2}.mlist .pr{grid-column:2}}
+/* お弁当 */
+.bento{background:var(--mori);color:#fff}
+.bento-in{max-width:1200px;margin:0 auto;padding:clamp(80px,10vw,128px) max(24px,5vw);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center}
+.bento h2{font-family:var(--mincho);font-weight:800;font-size:clamp(30px,3.6vw,46px);margin:0 0 16px;line-height:1.4}
+.bento p{margin:0 0 28px}
+.bento .btn{background:var(--kinari);color:var(--ink)}.bento .btn:hover{background:#fff}
+.bento img{aspect-ratio:4/3;object-fit:cover;width:100%}
+@media (max-width:760px){.bento-in{grid-template-columns:1fr}}
+/* 店舗情報 */
+.info{background:var(--sumi);color:var(--kinari)}
+.info-in{max-width:1200px;margin:0 auto;padding:clamp(96px,12vw,160px) max(24px,5vw);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:48px}
+.info h2{font-family:var(--mincho);font-weight:800;font-size:clamp(30px,3.6vw,46px);margin:0;line-height:1.3}
+.info dl{margin:0;display:grid;grid-template-columns:7em minmax(0,1fr);gap:18px 24px}
+.info dt{color:#B9B1A4}.info dd{margin:0}
+.info .links{grid-column:2;display:flex;gap:16px;flex-wrap:wrap;margin-top:16px}
+.info .links a{min-height:48px;display:inline-flex;align-items:center;padding:0 24px;border:1px solid rgba(243,238,228,.5);text-decoration:none;border-radius:2px}
+.info .links a:hover{background:rgba(243,238,228,.08)}
+@media (max-width:760px){.info-in{grid-template-columns:1fr}.info .links{grid-column:1}}
+footer{background:var(--sumi);color:#B9B1A4;text-align:center;font-size:12px;padding:0 24px 96px}
+.sp-call{display:none}
+@media (max-width:760px){.sp-call{display:flex;position:fixed;z-index:25;left:12px;right:12px;bottom:12px;min-height:56px;align-items:center;justify-content:center;gap:12px;background:var(--mori);color:#fff;text-decoration:none;font-weight:700;border-radius:4px;box-shadow:0 8px 24px rgba(0,0,0,.25)}}
+/* 出現 */
+.rv{transition:transform 1s var(--ease),opacity 1s var(--ease)}
+.js .rv:not(.in){opacity:0;transform:translateY(32px)}
+@media (prefers-reduced-motion:reduce){
+  .hero picture img,.col{animation:none!important}
+  .col{-webkit-mask-image:none;mask-image:none}
+  .rv,.stage .t>div,#peek,.mlist a{transition:none!important}
+  .js .rv:not(.in){opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">本文へ</a>
+<div class="band" role="region" aria-label="営業時間">
+  <span><b>営業時間</b>　昼 11:30〜14:00／夜 17:00〜23:00（昼は火曜定休）</span>
+  <nav aria-label="ページ内"><a href="#menu">お品書き</a><a href="#bento">お弁当</a><a href="#info">店舗情報</a></nav>
+  <a class="tel" href="tel:09032257993">090-3225-7993</a>
+</div>
+<main id="main">
+<section class="hero" aria-label="手打ちうどん 樹の里">
+  <picture><img src="/demos/_media/1610554675919-858d84c76d40-1920.webp" srcset="/demos/_media/1610554675919-858d84c76d40-1280.webp 1280w, /demos/_media/1610554675919-858d84c76d40-1920.webp 1920w" sizes="100vw" alt="湯気の立つ手打ちうどん" fetchpriority="high"></picture>
+  <canvas id="steam" aria-hidden="true"></canvas>
+  <h1 class="hero-txt"><span class="col">昼はうどん、</span><span class="col">夜は一杯。</span></h1>
+  <div class="hero-lead">
+    <p class="place">伊豆高原　八幡野</p>
+    <p>手打ちうどん 樹の里。<br>昼はうどんと定食、夜は居酒屋。手作りのお弁当もあります。</p>
+    <a class="btn" href="tel:09032257993">電話で問い合わせる<i aria-hidden="true">→</i></a>
+  </div>
+  <span class="hint" aria-hidden="true">SCROLL</span>
+</section>
+
+<section class="scene" aria-label="昼と夜の営業">
+  <div class="stage" id="stage">
+    <div class="t">
+      <div class="day"><p class="lbl">昼の顔</p><h2>昼は、<br>うどんと定食。</h2><p>手打ちうどんと定食で、昼のひと休み。</p><p class="hrs">11:30〜14:00</p></div>
+      <div class="night"><p class="lbl">夜の顔</p><h2>夜は、<br>気軽な一杯。</h2><p>仕事帰りや旅の夜に、居酒屋として営業しています。</p><p class="hrs">17:00〜23:00</p></div>
+    </div>
+    <div class="frame">
+      <img class="d" src="/demos/_media/1569050467447-ce54b3bbc37d-1280.webp" alt="昼の定食" loading="lazy">
+      <img class="n" src="/demos/_media/1414235077428-338989a2e8c0-1280.webp" alt="夜の食卓" loading="lazy">
+      <span class="lamp" aria-hidden="true"></span>
+    </div>
+    <div class="meter" aria-hidden="true"><span></span><em>昼</em><em>夜</em></div>
+  </div>
+</section>
+
+<section class="menu" id="menu" aria-labelledby="mh">
+  <div class="menu-hd rv"><h2 id="mh">お品書き</h2><p>価格はお店に確認のうえ掲載します。</p></div>
+  <ul class="mlist">
+    <li class="rv"><a href="#bento" data-img="0"><span class="no">一</span><img class="th" src="/demos/_media/1546069901-ba9599a7e63c-640.webp" alt="" loading="lazy"><span><span class="nm">日替わり弁当</span><span class="ds">品数を多めにまとめた手作りの日替わり。</span></span><span class="pr">600円</span></a></li>
+    <li class="rv"><a href="#info" data-img="1"><span class="no">二</span><img class="th" src="/demos/_media/1610554675919-858d84c76d40-640.webp" alt="" loading="lazy"><span><span class="nm">手打ちうどん</span><span class="ds">昼の看板、手打ちのうどん。</span></span><span class="pr q">［価格］</span></a></li>
+    <li class="rv"><a href="#info" data-img="2"><span class="no">三</span><img class="th" src="/demos/_media/1569050467447-ce54b3bbc37d-640.webp" alt="" loading="lazy"><span><span class="nm">定食</span><span class="ds">昼にうれしい定食各種。</span></span><span class="pr q">［価格］</span></a></li>
+    <li class="rv"><a href="#info" data-img="3"><span class="no">四</span><img class="th" src="/demos/_media/1546833999-b9f581a1996d-640.webp" alt="" loading="lazy"><span><span class="nm">夜の一品料理</span><span class="ds">居酒屋営業の夜に。</span></span><span class="pr q">［価格］</span></a></li>
+  </ul>
+  <p class="note rv">写真は見本です。実際のお店の写真に差し替えます。</p>
+</section>
+<div id="peek" aria-hidden="true">
+  <img src="/demos/_media/1546069901-ba9599a7e63c-640.webp" alt="" loading="lazy"><img src="/demos/_media/1610554675919-858d84c76d40-640.webp" alt="" loading="lazy"><img src="/demos/_media/1569050467447-ce54b3bbc37d-640.webp" alt="" loading="lazy"><img src="/demos/_media/1546833999-b9f581a1996d-640.webp" alt="" loading="lazy">
+</div>
+
+<section class="bento" id="bento" aria-labelledby="bh">
+  <div class="bento-in">
+    <div class="rv"><h2 id="bh">日替わり弁当、<br>配達します。</h2><p>品数を多めにまとめた手作りの日替わり弁当（600円）。前日15時までのお電話で、配達のご予約を承ります。</p><a class="btn" href="tel:09032257993">電話で予約する<i aria-hidden="true">→</i></a></div>
+    <img class="rv" src="/demos/_media/1546069901-ba9599a7e63c-1280.webp" alt="日替わり弁当" loading="lazy">
+  </div>
+</section>
+
+<section class="info" id="info" aria-labelledby="ih">
+  <div class="info-in">
+    <h2 id="ih" class="rv">店舗情報</h2>
+    <div class="rv">
+      <dl>
+        <dt>住所</dt><dd>静岡県伊東市八幡野1298-33</dd>
+        <dt>電話</dt><dd>090-3225-7993</dd>
+        <dt>営業時間</dt><dd>昼 11:30〜14:00／夜 17:00〜23:00</dd>
+        <dt>定休日</dt><dd>不定休（昼のみ毎週火曜定休）</dd>
+        <dt>駐車場</dt><dd>3台</dd>
+        <dt>お支払い</dt><dd>現金のみ</dd>
+      </dl>
+      <div class="links"><a href="https://www.google.com/maps/search/?api=1&query=%E9%9D%99%E5%B2%A1%E7%9C%8C%E4%BC%8A%E6%9D%B1%E5%B8%82%E5%85%AB%E5%B9%A1%E9%87%8E1298-33" target="_blank" rel="noopener">地図アプリで開く</a><a href="tel:09032257993">電話をかける</a></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer>© 手打ちうどん 樹の里　｜　このページは えらんで の提案用試作です</footer>
+<a class="sp-call" href="tel:09032257993">電話する　090-3225-7993</a>
+
+<script>
+(()=>{
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+document.documentElement.classList.add('js');
+
+document.querySelectorAll('.col').forEach(c=>c.addEventListener('animationend',e=>{if(e.animationName==='brush')c.classList.add('done')}));
+/* ---------- 湯気（WebGL） ---------- */
+const cv=document.getElementById('steam');
+const gl=cv.getContext('webgl',{premultipliedAlpha:false,alpha:true,antialias:false});
+let raf=0,running=false,visible=true;
+const mouse={x:-1,y:-1,tx:-1,ty:-1};
+if(gl){
+  const vs=`attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}`;
+  const fs=`precision mediump float;uniform vec2 R;uniform float T;uniform vec2 M;uniform vec2 B;
+  float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+  float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+  float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}
+  void main(){
+    vec2 uv=gl_FragCoord.xy/R;float asp=R.x/R.y;
+    vec2 q=vec2((uv.x-B.x)*asp,uv.y-B.y);
+    // ポインタで湯気がよける
+    vec2 m=vec2((M.x-B.x)*asp,M.y-B.y);vec2 d=q-m;float dl=length(d);
+    q+=normalize(d+1e-4)*.09*exp(-dl*dl*28.)*step(0.,M.x);
+    float up=max(q.y,0.);
+    float w=.12+up*.5;
+    vec2 s=vec2(q.x*3.2,q.y*1.15-T*.24);
+    float warp=fbm(s*1.3+vec2(0.,-T*.05));
+    s.x+=(warp-.5)*1.4*(.3+up);
+    float f=fbm(s*2.2+vec2(T*.03,0.));
+    float col=smoothstep(w,w*.15,abs(q.x+(warp-.5)*.25*up));
+    float base=smoothstep(-.04,.08,q.y);
+    float top=1.-smoothstep(.3,.72,up);
+    float det=.55+.7*fbm(s*6.+vec2(0.,-T*.4));
+    float a=smoothstep(.34,.78,f)*det*col*base*top*.95;
+    gl_FragColor=vec4(vec3(1.),a);
+  }`;
+  const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o};
+  const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);
+  const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  const loc=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+  const uR=gl.getUniformLocation(pr,'R'),uT=gl.getUniformLocation(pr,'T'),uM=gl.getUniformLocation(pr,'M'),uB=gl.getUniformLocation(pr,'B');
+  gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+  const size=()=>{const dpr=Math.min(devicePixelRatio||1,1.5)*.75;cv.width=Math.round(cv.clientWidth*dpr);cv.height=Math.round(cv.clientHeight*dpr);gl.viewport(0,0,cv.width,cv.height)};
+  size();addEventListener('resize',size);
+  // 丼の位置（写真の object-position に合わせた目安）
+  const bowl=()=>innerWidth<760?[.5,.5]:[.42,.5];
+  const t0=performance.now();
+  const frame=now=>{
+    mouse.x+=(mouse.tx-mouse.x)*.08;mouse.y+=(mouse.ty-mouse.y)*.08;
+    gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.uniform2f(uR,cv.width,cv.height);gl.uniform1f(uT,(now-t0)/1000);
+    gl.uniform2f(uM,mouse.tx<0?-1:mouse.x,mouse.ty<0?-1:mouse.y);const b=bowl();gl.uniform2f(uB,b[0],b[1]);
+    gl.drawArrays(gl.TRIANGLES,0,3);
+    if(running)raf=requestAnimationFrame(frame);
+  };
+  const start=()=>{if(running||RM.matches||!visible)return;running=true;raf=requestAnimationFrame(frame)};
+  const stop=()=>{running=false;cancelAnimationFrame(raf)};
+  const hero=document.querySelector('.hero');
+  hero.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mouse.tx=(e.clientX-r.left)/r.width;mouse.ty=1-(e.clientY-r.top)/r.height;if(mouse.x<0){mouse.x=mouse.tx;mouse.y=mouse.ty}});
+  hero.addEventListener('pointerleave',()=>{mouse.tx=mouse.ty=-1});
+  new IntersectionObserver(es=>{visible=es[0].isIntersecting;visible?start():stop()}).observe(hero);
+  RM.addEventListener('change',()=>RM.matches?(stop(),gl.clear(gl.COLOR_BUFFER_BIT)):start());
+  start();
+}
+
+/* ---------- 昼→夜（スクロールで進む場面） ---------- */
+const scene=document.querySelector('.scene'),stage=document.getElementById('stage');
+const mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));
+const C={bg:[[243,238,228],[18,22,30]],fg:[[30,27,23],[236,234,228]],ac:[[47,90,67],[240,176,96]]};
+const rgb=a=>`rgb(${a.join(',')})`;
+const upd=()=>{
+  const r=scene.getBoundingClientRect(),len=r.height-innerHeight;
+  let p=Math.min(1,Math.max(0,-r.top/len));
+  const k=Math.min(1,Math.max(0,(p-.3)/.4)); // 30%〜70%で昼から夜へ
+  const e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+  stage.style.setProperty('--r',(e*170)+'%');
+  stage.style.setProperty('--g',Math.sin(Math.PI*Math.min(1,k*1.2)).toFixed(3));
+  stage.style.setProperty('--p',p.toFixed(3));
+  stage.classList.toggle('is-night',e>.6);
+};
+let tick=false;addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(()=>{upd();tick=false})}},{passive:true});upd();
+
+/* ---------- お品書き：写真がカーソルについてくる ---------- */
+const peek=document.getElementById('peek'),imgs=[...peek.querySelectorAll('img')];
+if(matchMedia('(hover:hover) and (min-width:761px)').matches){
+  let px=0,py=0,tx=0,ty=0,on=false,pr=0;
+  const loop=()=>{px+=(tx-px)*.15;py+=(ty-py)*.15;peek.style.left=px+'px';peek.style.top=py+'px';if(on)pr=requestAnimationFrame(loop)};
+  document.querySelectorAll('.mlist a').forEach(a=>{
+    a.addEventListener('pointerenter',e=>{imgs.forEach((im,i)=>im.classList.toggle('on',i==a.dataset.img));if(!on){px=tx=e.clientX;py=ty=e.clientY;on=true;pr=requestAnimationFrame(loop)}peek.classList.add('on')});
+    a.addEventListener('pointermove',e=>{tx=e.clientX+(RM.matches?0:0);ty=e.clientY});
+    a.addEventListener('pointerleave',()=>{peek.classList.remove('on');on=false;cancelAnimationFrame(pr)});
+  });
+}
+
+/* ---------- 出現 ---------- */
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -10% 0px'});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(el.closest('.mlist')?[...el.parentNode.children].indexOf(el)*90:0)+'ms';io.observe(el)});
+})();
+</script>
+</body>
+</html>
